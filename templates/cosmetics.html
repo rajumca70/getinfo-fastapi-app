@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetics - Product Review & Details</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --success-border: #86efac;
+            --danger-color: #dc2626;
+            --danger-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+        }
+
+        /* Header Section */
+        .header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Success Alert */
+        .success-msg {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Product Cards Layout */
+        .product-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cosmetic-card {
+            background-color: var(--bg-subtle);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        .remove-btn {
+            background-color: var(--danger-bg);
+            color: var(--danger-color);
+            border: none;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .remove-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Laptop / Desktop View (3 Columns for Text Inputs) */
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        /* Feedback Section (Radio Buttons + Comments) */
+        .feedback-section {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 1.25rem;
+            align-items: start;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .rating-box {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .rating-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .rating-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.65rem;
+        }
+
+        .rating-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+            padding: 0.35rem 0.5rem;
+            border-radius: 6px;
+            background-color: var(--bg-subtle);
+            border: 1px solid #e2e8f0;
+        }
+
+        .rating-label input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .add-more-wrapper {
+            margin-top: 1.25rem;
+        }
+
+        .btn-add {
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            border: 1px dashed var(--primary-color);
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #dbeafe;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* For Validation */
+
+        /* Red asterisk for required fields */
+        .required-star {
+            color: #dc2626;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        /* Highlight invalid text inputs after user interaction or submit attempt */
+        .input-group input:user-invalid {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .input-group input:user-invalid:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        /* Highlight valid required inputs */
+        .input-group input:required:valid {
+            border-color: #16a34a;
+        }
+
+        /* Highlight radio button group if left unselected upon submission */
+        .rating-box:has(input[type="radio"]:user-invalid) {
+            border: 1px solid #dc2626;
+            background-color: #fef2f2;
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+
+        /* =========================================
+           MEDIA QUERIES: TABLET VIEW (768px - 1024px)
+           ========================================= */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 2rem;
+            }
+
+            .card-header {
+                gap: 0.75rem;
+                margin-bottom: 0.875rem;
+            }
+
+            .input-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* Make the 3rd input (Brand Name) span full width on tablet */
+            .input-grid .input-group:last-child {
+                grid-column: span 2;
+            }
+
+            .feedback-section {
+                grid-template-columns: 1fr;
+            }
+
+            .rating-options {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* =========================================
+           MEDIA QUERIES: MOBILE VIEW (<= 640px)
+           ========================================= */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+
+            .container {
+                padding: 1.25rem;
+                border-radius: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.35rem;
+            }
+
+            .cosmetic-card {
+                padding: 1rem;
+            }
+
+            /* Responsive Card Header for Mobile */
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.6rem;
+                padding-bottom: 0.75rem;
+            }
+
+            .card-header .card-title {
+                font-size: 0.95rem;
+            }
+
+            .card-header .remove-btn {
+                width: 100%;
+                padding: 0.5rem;
+                text-align: center;
+            }
+
+            .input-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .input-grid .input-group:last-child {
+                grid-column: span 1;
+            }
+
+            .rating-options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .btn-group {
+                flex-direction: column-reverse;
+            }
+
+            .btn-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        {% if success %}
+        <div class="success-msg">
+            Data Inserted Successfully!
+        </div>
+        {% endif %}
+
+        <div class="header">
+            <h1>Cosmetics Details & Feedback</h1>
+            <p>
+                Enter the cosmetic category (e.g., Hair, Face, Shampoo, Conditioner), product name, brand, and your
+                feedback.
+            </p>
+        </div>
+
+
+        <form method="post" action="/cosmetics">
+            <!-- Datalist provides autocomplete suggestions while still allowing free text -->
+            <datalist id="cosmetic-categories">
+                <option value="Hair">
+                <option value="Face">
+                <option value="Shampoo">
+                <option value="Conditioner">
+                <option value="Face Wash">
+                <option value="Sunscreen">
+                <option value="Moisturizer">
+                <option value="Perfume">
+            </datalist>
+
+            <div class="product-list" id="productList">
+                <!-- Initial Cosmetic Item Card -->
+                <div class="cosmetic-card" data-index="0">
+                    <div class="card-header">
+                        <span class="card-title">Cosmetic Item </span>
+                        <a href="/cosmeticslist" class="ajax-link btn btn-secondary">View Cosmetics List</a>
+                    </div>
+
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Used For / Category <span class="required-star">*</span></label>
+                            <input type="text" name="category" list="cosmetic-categories"
+                                placeholder="e.g., Hair, Face, Shampoo..." required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Product Name <span class="required-star">*</span></label>
+                            <input type="text" name="product_name" placeholder="e.g., Gentle Skin Cleanser" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Brand Name <span class="required-star">*</span></label>
+                            <input type="text" name="brand_name" placeholder="e.g., Cetaphil, L'Oreal..." required>
+                        </div>
+                    </div>
+
+                    <div class="feedback-section">
+                        <div class="rating-box">
+                            <span class="rating-title">Feedback Rating <span class="required-star">*</span></span>
+                            <div class="rating-options">
+                                <label class="rating-label">
+                                    <input type="radio" name="feedback_0" value="Good" required> Good
+                                </label>
+                                <label class="rating-label">
+                                    <input type="radio" name="feedback_0" value="Moderate"> Moderate
+                                </label>
+                                <label class="rating-label">
+                                    <input type="radio" name="feedback_0" value="Excellent"> Excellent
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Comments & Experience</label>
+                            <textarea name="comments"
+                                placeholder="Share side effects, cautions, or your overall experience..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+
+    </div>
+
+</body>
+
+</html>

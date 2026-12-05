@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Information & Community Services Portal</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-base: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Status Message Banner (Flask/Jinja {{ message }}) */
+        .flash-message {
+            background-color: #dcfce7;
+            color: #166534;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .flash-message:empty {
+            display: none;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            background-color: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 70px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.2s ease;
+            font-size: 0.95rem;
+            padding: 0.5rem 0;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        /* Hamburger Button (Hidden on Laptop/Desktop) */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            cursor: pointer;
+            color: var(--text-main);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--bg-base);
+        }
+
+        /* Hero / Banner Section */
+        .banner {
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .banner h1 {
+            font-size: 2.5rem;
+            color: #1e1b4b;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .banner p {
+            color: #4338ca;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Main Content Grid */
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Ensure dynamically loaded AJAX forms/tables scale nicely on mobile */
+        .grid-container form,
+        .grid-container table {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .grid-container input,
+        .grid-container select,
+        .grid-container textarea {
+            max-width: 100%;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-btn {
+            display: inline-block;
+            text-decoration: none;
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background-color 0.2s ease;
+            margin-top: auto;
+        }
+
+        .card-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Special Styling for Welfare/Support section */
+        .card.welfare {
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Bottom / Footer Section */
+        .footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            padding: 2rem;
+            text-align: center;
+            margin-top: auto;
+            border-top: 1px solid #1e293b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           TABLET VIEW (769px to 992px)
+           ========================================= */
+        @media (max-width: 992px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+
+            .banner {
+                padding: 3rem 1.5rem;
+            }
+
+            .banner h1 {
+                font-size: 2.1rem;
+            }
+
+            .content-wrapper {
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+            }
+
+            .grid-container {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* =========================================
+           MOBILE & SMALL TABLET VIEW (<= 768px)
+           ========================================= */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1.25rem;
+                height: 64px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-card);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+                padding: 0.5rem 0;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                padding: 0.85rem 1.5rem;
+                font-size: 1rem;
+                border-bottom: 1px solid #f1f5f9;
+            }
+
+            .nav-links li:last-child a {
+                border-bottom: none;
+                color: #dc2626;
+            }
+
+            .banner {
+                padding: 2.5rem 1.25rem;
+            }
+
+            .banner h1 {
+                font-size: 1.75rem;
+            }
+
+            .banner p {
+                font-size: 1rem;
+            }
+
+            .content-wrapper {
+                margin: 1.5rem auto;
+                padding: 0 1.25rem;
+            }
+
+            .grid-container {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .footer {
+                padding: 1.5rem 1.25rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* =========================================
+           SMALL MOBILE VIEW (<= 480px)
+           ========================================= */
+        @media (max-width: 480px) {
+            .brand {
+                font-size: 1.1rem;
+            }
+
+            .banner h1 {
+                font-size: 1.5rem;
+            }
+
+            .banner p {
+                font-size: 0.95rem;
+            }
+
+            .card-btn {
+                width: 100%;
+                padding: 0.85rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="flash-message">{{ message }}</div>
+        <div class="nav-container">
+            <a href="#" class="brand">🌐 ServicePortal</a>
+
+            <!-- Mobile Hamburger Button -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+                        <ul class="nav-links" id="nav-links">
+                <li><a href="/hospital" class="ajax-link">Hospitals</a></li>
+                <li><a href="/cosmetics" class="ajax-link">Cosmetics</a></li>
+                <li><a href="/temple" class="ajax-link">Temples</a></li>
+                <li><a href="/logout">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h1>Welcome to Community Resources</h1>
+        <p>Access essential information, community services, healthcare facilities, and structural assistance programs.
+        </p>
+    </div>
+
+    <!-- Content -->
+    <main class="content-wrapper">
+        <div id="grid-container" class="grid-container">
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const gridContainer = document.getElementById("grid-container");
+            const menuToggle = document.getElementById("menu-toggle");
+            const navLinks = document.getElementById("nav-links");
+
+            // Toggle Mobile Navigation Menu
+            menuToggle.addEventListener("click", function () {
+                const isOpen = navLinks.classList.toggle("open");
+                menuToggle.setAttribute("aria-expanded", isOpen);
+                menuToggle.textContent = isOpen ? "✕" : "☰";
+            });
+
+            // Function to fetch and inject HTML into #grid-container
+            function loadPage(url) {
+                gridContainer.innerHTML = "<p>Loading...</p>";
+                fetch(url)
+                    .then(response => {
+                        if (!response.ok) throw new Error("Failed to load");
+                        return response.text();
+                    })
+                    .then(html => {
+                        gridContainer.innerHTML = html;
+                    })
+                    .catch(error => {
+                        console.error("Error:", error);
+                        gridContainer.innerHTML = "<p style='color:red;'>Error loading page.</p>";
+                    });
+            }
+
+            // 1. Intercept ALL clicks on .ajax-link (both in navbar and inside loaded pages)
+            document.body.addEventListener("click", function (event) {
+                const link = event.target.closest(".ajax-link");
+                if (link) {
+                    event.preventDefault();
+                    const url = link.getAttribute("href");
+
+                    // Highlight active nav link
+                    document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+                    if (navLinks.contains(link)) {
+                        link.classList.add("active");
+                    }
+
+                    // Close mobile menu after clicking a link
+                    if (navLinks.classList.contains("open")) {
+                        navLinks.classList.remove("open");
+                        menuToggle.setAttribute("aria-expanded", "false");
+                        menuToggle.textContent = "☰";
+                    }
+
+                    loadPage(url);
+                }
+            });
+
+            // 2. Intercept ALL form submissions inside #grid-container (e.g. /storetemple, /hospitalinfo)
+            gridContainer.addEventListener("submit", function (event) {
+                const form = event.target;
+                if (form.tagName === "FORM") {
+                    event.preventDefault();
+
+                    const formData = new FormData(form);
+                    const actionUrl = form.getAttribute("action");
+
+                    fetch(actionUrl, {
+                        method: form.getAttribute("method") || "POST",
+                        body: formData
+                    })
+                    .then(response => {
+                        if (!response.ok) throw new Error("Form submit failed");
+                        return response.text();
+                    })
+                    .then(html => {
+                        gridContainer.innerHTML = html;
+                    })
+                    .catch(error => {
+                        console.error("Form Error:", error);
+                        alert("Error submitting form.");
+                    });
+                }
+            });
+        });
+    </script>
+
+    <!-- Bottom -->
+    <footer class="footer">
+        <p>&copy; 2026 Community Service Portal. Safeguarding public access layout structures safely and efficiently.
+        </p>
+    </footer>
+
+</body>
+
+</html>
+

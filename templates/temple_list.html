@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px 12px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .top-bar h1 {
+            color: #2c3e50;
+            font-size: 1.6rem;
+        }
+
+        .btn-add {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #d35400;
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #b84700;
+        }
+
+        .temple-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+            margin-bottom: 18px;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th,
+        td {
+            padding: 10px 10px;
+            vertical-align: middle;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            border-right: 1px solid #f1e6de;
+        }
+
+        th:last-child,
+        td:last-child {
+            border-right: none;
+        }
+
+        /* Header Row */
+        tr.head-row-1 th {
+            background-color: #d35400;
+            color: #ffffff;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+        }
+
+        /* Odd & Even Row Striping */
+        tbody tr.data-row-1:nth-child(odd) td {
+            background-color: #ffffff;
+        }
+
+        tbody tr.data-row-1:nth-child(even) td {
+            background-color: #fff8f3;
+            /* Soft warm tint matching #d35400 theme */
+        }
+
+        tbody tr.data-row-1 td {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr.data-row-1:hover td {
+            background-color: #ffefe3;
+        }
+
+        .temple-name {
+            font-weight: 700;
+            color: #1a252f;
+            font-size: 0.9rem;
+            letter-spacing: 0.4px;
+        }
+
+        .temple-age {
+            display: block;
+            font-weight: 500;
+            font-size: 0.78rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .deity-badge {
+            display: inline-block;
+            background-color: #fff3e0;
+            color: #d35400;
+            border: 1px solid #fed7aa;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+        }
+
+        .location-cell {
+            font-weight: 600;
+            color: #334155;
+            letter-spacing: 0.4px;
+        }
+
+        .address {
+            font-weight: 500;
+            color: #0173dd;
+            font-size: 0.85rem;
+            letter-spacing: 0.4px;
+        }
+
+        /* Elegant Timings Pill */
+        .timing-badge {
+            display: inline-block;
+            background-color: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            border-left: 3px solid #16a34a;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        /* Elegant Contact Block */
+        .contact-box {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #0f172a;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            width: fit-content;
+            transition: all 0.15s ease;
+        }
+
+        .contact-link:hover {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border-color: #7dd3fc;
+        }
+
+        /* Compact Navigation Buttons */
+        .map-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: fit-content;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .map-btn-view {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+
+        .map-btn-view:hover {
+            background-color: #dbeafe;
+        }
+
+        .map-btn-dir {
+            background-color: #f8fafc;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        }
+
+        .map-btn-dir:hover {
+            background-color: #e2e8f0;
+        }
+
+        .muted {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: #fff;
+            padding: 40px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .empty-state p {
+            font-size: 1.05rem;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        /* Search Form & Top Actions */
+        .search-form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 480px;
+            min-width: 280px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #1e293b;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: #d35400;
+            box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.15);
+        }
+
+        .search-btn {
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-clear {
+            background-color: #64748b;
+            white-space: nowrap;
+        }
+
+        .btn-clear:hover {
+            background-color: #475569;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+
+        /* =========================================
+   LARGE DESKTOP VIEW (>= 1280px)
+   ========================================= */
+        @media (min-width: 1280px) {
+            .container {
+                max-width: 1400px;
+            }
+
+            th,
+            td {
+                padding: 10px 12px;
+            }
+        }
+
+        /* =========================================
+   LAPTOP VIEW (1025px - 1279px)
+   ========================================= */
+        @media (max-width: 1279px) and (min-width: 1025px) {
+            body {
+                padding: 16px 10px;
+            }
+
+            .top-bar h1 {
+                font-size: 1.45rem;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            th,
+            td {
+                padding: 8px 6px;
+            }
+        }
+
+        /* =========================================
+   TABLET & MOBILE: STACKED CARD LAYOUT (<= 1024px)
+   ========================================= */
+        @media (max-width: 1024px) {
+            .temple-card {
+                background: transparent;
+                box-shadow: none;
+                border: none;
+                overflow-x: visible;
+            }
+
+            thead {
+                display: none;
+            }
+
+            table,
+            tbody {
+                display: block;
+                width: 100%;
+            }
+
+            tr.data-row-1 {
+                display: grid;
+                width: 100%;
+                background: #ffffff;
+                border-radius: 8px;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+                border: 1px solid #e2e8f0;
+                border-top: 4px solid #d35400;
+                margin-bottom: 14px;
+                overflow: hidden;
+            }
+
+            /* Odd & Even Card Differentiation on Tablet/Mobile */
+            tbody tr.data-row-1:nth-child(odd) td {
+                background-color: #ffffff;
+            }
+
+            tbody tr.data-row-1:nth-child(even) td {
+                background-color: #fffaf6;
+            }
+
+            tr.data-row-1 td {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                width: 100% !important;
+                border-right: none;
+                border-bottom: 1px solid #f1f5f9;
+                padding: 9px 12px;
+            }
+
+            tr.data-row-1 td::before {
+                font-size: 0.7rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+                color: #d35400;
+            }
+
+            tr.data-row-1 td:nth-child(1)::before {
+                content: "Temple #";
+            }
+
+            tr.data-row-1 td:nth-child(2)::before {
+                content: "Booking";
+            }
+
+            tr.data-row-1 td:nth-child(3)::before {
+                content: "Temple Name";
+            }
+
+            tr.data-row-1 td:nth-child(4)::before {
+                content: "Special";
+            }
+
+            tr.data-row-1 td:nth-child(5)::before {
+                content: "Deity / God";
+            }
+
+            tr.data-row-1 td:nth-child(6)::before {
+                content: "Location / Town";
+            }
+
+            tr.data-row-1 td:nth-child(7)::before {
+                content: "District";
+            }
+
+            tr.data-row-1 td:nth-child(8)::before {
+                content: "State";
+            }
+
+            tr.data-row-1 td:nth-child(9)::before {
+                content: "Timings";
+            }
+
+            tr.data-row-1 td:nth-child(10)::before {
+                content: "Contact";
+            }
+
+            tr.data-row-1 td:nth-child(11)::before {
+                content: "Navigation";
+            }
+
+
+            .map-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        /* =========================================
+   TABLET SPECIFIC (768px - 1024px)
+   ========================================= */
+        @media (max-width: 1024px) and (min-width: 768px) {
+            tr.data-row-1 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            /* tr.data-row-1 td:nth-child(2),
+            tr.data-row-1 td:nth-child(9) {
+                grid-column: span 2;
+            } */
+            tr.data-row-1 td:nth-child(3),
+            tr.data-row-1 td:nth-child(11) {
+                grid-column: span 2;
+            }
+        }
+
+        /* =========================================
+   MOBILE SPECIFIC (Up to 767px)
+   ========================================= */
+        @media (max-width: 767px) {
+            body {
+                padding: 8px 6px;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .top-bar h1 {
+                font-size: 1.25rem;
+                text-align: center;
+            }
+
+            .btn-add {
+                width: 100%;
+                padding: 10px;
+            }
+
+            tr.data-row-1 {
+                grid-template-columns: 1fr;
+            }
+
+            tr.data-row-1 td {
+                padding: 8px 10px;
+                font-size: 0.86rem;
+            }
+
+            tr.data-row-1 td:nth-child(1) {
+                background-color: #fff3e0 !important;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .map-btn {
+                padding: 5px 10px;
+            }
+
+            .search-form {
+                max-width: 100%;
+                min-width: 100%;
+            }
+
+            .search-form .btn-add {
+                width: auto;
+                padding: 8px 14px;
+            }
+
+            .top-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            tr.data-row-1 {
+                grid-template-columns: 1fr;
+            }
+
+            tr.data-row-1 td {
+                padding: 8px 10px;
+                font-size: 0.86rem;
+                order: 2;
+                /* Default order for all fields */
+            }
+
+            /* Put Temple Name at the very top of the card as a highlighted header */
+            tr.data-row-1 td:nth-child(3) {
+                order: 1;
+                background-color: #fff3e0 !important;
+                font-size: 1rem;
+            }
+
+            /* Reset row # to normal styling and put it right under Temple Name */
+            tr.data-row-1 td:nth-child(1) {
+                order: 2;
+                background-color: transparent !important;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            /* Put Book Visit button cleanly at the bottom of the card */
+            tr.data-row-1 td:nth-child(2) {
+                order: 3;
+            }
+
+            tr.data-row-1 td:nth-child(2)::before {
+                display: none;
+                /* Hides the redundant "BOOKING" label above the button */
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="top-bar">
+           <h1>Sacred Temples Directory</h1>
+
+            <form action="/temples" method="GET" class="search-form">
+                <input type="text" name="search" value="{{ search or '' }}" class="search-input"
+                    placeholder="Search by temple, god, location, district, state...">
+                <button type="submit" class="btn-add search-btn">Search</button>
+                {% if search %}
+                <a href="/temples" class="ajax-link btn-add btn-clear">Clear</a>
+                {% endif %}
+            </form>
+
+            <div class="top-actions">
+                <a href="/bookings" class="ajax-link btn-add">Visit Bookings</a>
+                <a href="/temple" class="ajax-link btn-add">+ Add New Temple</a>
+            </div>
+        </div>
+
+
+        {% if temples %}
+        <div class="temple-card">
+            <table>
+                <thead>
+                    <tr class="head-row-1">
+                        <th style="width: 4%;">#</th>
+                        <th style="width: 10%;">Booking</th>
+                        <th style="width: 14%;">Temple Name</th>
+                        <th style="width: 14%;">Special</th>
+                        <th style="width: 12%;">Deity / God</th>
+                        <th style="width: 11%;">Location / Town</th>
+                        <th style="width: 10%;">District</th>
+                        <th style="width: 9%;">State</th>
+                        <th style="width: 14%;">Timings</th>
+                        <th style="width: 11%;">Contact</th>
+                        <th style="width: 11%;">Navigation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for temple in temples %}
+                    <tr class="data-row-1">
+                        <!-- <td><strong>{{ loop.index }}</strong></td> -->
+                        <td><strong>{{ temple.id }}</strong></td>
+                        <td>
+                            <button type="button" class="btn-add"
+                                onclick="openBookingModal('{{ temple.id }}', '{{ temple.templename }}')">
+                                Book Visit
+                            </button>
+                        </td>
+                        <td class="temple-name">
+                            {{ temple.templename }}
+                            {% if temple.yearsold %}
+                            <span class="temple-age">({{ temple.yearsold }})</span>
+                            {% endif %}
+                        </td>
+                        <td>Special Info</td>
+                        <td><span class="deity-badge">{{ temple.nameofgod }}</span></td>
+                        <td class="location-cell">{{ temple.location or '-' }}</td>
+                        <td class="address">{{ temple.district or '-' }}</td>
+                        <td class="address">{{ temple.state or '-' }}</td>
+                        <td>
+                            {% if temple.timing %}
+                            <span class="timing-badge">{{ temple.timing }}</span>
+                            {% else %}
+                            <span class="muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if temple.templecontact %}
+                            <div class="contact-box">
+                                <span class="contact-label">Temple Official</span>
+                                <a href="tel:{{ temple.templecontact }}" class="contact-link">{{ temple.templecontact
+                                    }}</a>
+
+
+                            </div>
+                            {% else %}
+                            <span class="muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if temple.latitude and temple.longitude %}
+                            <div class="map-actions">
+                                <a href="https://maps.google.com/maps?q={{ temple.latitude }},{{ temple.longitude }}"
+                                    target="_blank" rel="noopener noreferrer" class="map-btn map-btn-view"
+                                    aria-label="View Map">
+                                    <svg xmlns="http://w3.org" width="13" height="13" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path
+                                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z" />
+                                    </svg>
+                                    <span>View Map</span>
+                                </a>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination={{ temple.latitude }},{{ temple.longitude }}"
+                                    target="_blank" rel="noopener noreferrer" class="map-btn map-btn-dir"
+                                    aria-label="Get Directions">
+                                    <svg xmlns="http://w3.org" width="13" height="13" viewBox="0 0 24 24"
+                                        fill="currentColor">
+                                        <path
+                                            d="M21.71 11.29l-9-9a.996.996 0 00-1.41 0l-9 9a.996.996 0 000 1.41l9 9c.39.39 1.02.39 1.41 0l9-9a.996.996 0 000-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z" />
+                                    </svg>
+                                    <span>Directions</span>
+                                </a>
+                            </div>
+                            {% else %}
+                            <span class="muted">-</span>
+                            {% endif %}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <p>No temple records found in the database.</p>
+            <a href="/temple" class="ajax-link btn-add">Be the First to Add One</a>
+        </div>
+        {% endif %}
+    </div>
+    <!--  for booking visit -->
+
+    <!-- 3. Paste this Dynamic Booking Modal & Script right before </body> -->
+    <div id="bookingModal"
+        style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; justify-content:center; align-items:center;">
+        <div style="background:#fff; padding:24px; border-radius:8px; width:90%; max-width:420px; position:relative;">
+            <h3 style="margin-top:0;">Book Temple Visit</h3>
+            <p id="modalTempleTitle" style="color:#555; font-weight:bold;"></p>
+
+            <form id="bookingForm" action="/book-temple" method="POST">
+                <!-- <form id="bookingForm" onsubmit="return false;"> -->
+
+
+                <!-- Hidden Temple ID & Name auto-filled by JS -->
+                <input type="hidden" name="temple_id" id="modal_temple_id">
+                <input type="hidden" name="templename" id="modal_templename">
+
+                <div style="margin-bottom:10px;">
+                    <label class="required-star">Full Name *</label><br>
+                    <input type="text" name="visitor_name" required style="width:100%; padding:8px;">
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label>Phone Number *</label><br>
+                    <input type="tel" name="phone" required style="width:100%; padding:8px;">
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label>Email (Optional)</label><br>
+                    <input type="email" name="email" style="width:100%; padding:8px;">
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label class="required-star">Visit Date *</label><br>
+                    <input type="date" name="visit_date" required style="width:100%; padding:8px;">
+                </div>
+
+                <div style="margin-bottom:10px;">
+                    <label class="required-star">Number of Devotees *</label><br>
+                    <input type="number" name="persons" min="1" value="1" required style="width:100%; padding:8px;">
+                </div>
+
+                <div style="margin-bottom:15px;">
+                    <label>Pickup City / Starting Point</label><br>
+                    <input type="text" name="pickup_city" placeholder="e.g., Tirupati, Chennai"
+                        style="width:100%; padding:8px;">
+                </div>
+
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" onclick="closeBookingModal()" style="padding:8px 14px;">Cancel</button>
+                    <button type="submit" class="btn-add" style="padding:8px 14px;">Confirm Booking</button>
+                </div>
+            </form>
+            <p id="bookingMsg" style="color:green; font-weight:bold; display:none; margin-top:10px;"></p>
+        </div>
+    </div>
+
+</body>
+
+</html>

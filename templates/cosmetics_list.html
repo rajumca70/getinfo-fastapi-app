@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetics List</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* =========================================
+           LAPTOP / DESKTOP VIEW (> 1024px): TABLE
+           ========================================= */
+        .table-container {
+            display: block;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: #ffffff;
+        }
+
+        thead {
+            background-color: var(--bg-subtle);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            padding: 0.95rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        td {
+            padding: 1rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* =========================================
+           TABLET & MOBILE CARDS (Hidden on Laptop)
+           ========================================= */
+        .cards-container {
+            display: none;
+        }
+
+        .cosmetic-card {
+            background-color: var(--bg-subtle);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .field-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .field-value {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            background-color: var(--bg-subtle);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+        }
+
+        /* =========================================
+   MEDIA QUERIES: TABLET VIEW (768px - 1024px)
+   ========================================= */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+
+    .table-container {
+        display: none;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+    }
+}
+
+/* =========================================
+   MEDIA QUERIES: MOBILE VIEW (Up to 767px)
+   ========================================= */
+@media (max-width: 767px) {
+    body {
+        padding: 0.5rem 0.25rem; /* Minimal outer screen margin */
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0.85rem 0.65rem; /* Tight left/right inner padding */
+        border-radius: 6px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .header h1 {
+        font-size: 1.4rem;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    /* If .table-container is shown on mobile, make it edge-to-edge */
+    .table-container {
+        width: 100%;
+        margin: 0;
+        border-radius: 6px;
+    }
+
+    .table-container th,
+    .table-container td {
+        padding: 0.65rem 0.5rem; /* Reduces cell horizontal padding */
+        font-size: 0.85rem;
+    }
+
+    .cards-container {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Cosmetics List</h1>
+            <a href="/cosmetics" class="ajax-link btn">&larr; Back</a>
+        </div>
+
+        {% if cosmetics %}
+        <!-- Laptop / Desktop View (5-Column Table) -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Used For / Category</th>
+                        <th>Product Name</th>
+                        <th>Brand Name</th>
+                        <th>Feedback Rating</th>
+                        <th>Comments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in cosmetics %}
+                    <tr>
+                        <td>{{ item.category }}</td>
+                        <td>{{ item.product_name }}</td>
+                        <td>{{ item.brand_name }}</td>
+                        <td>{{ item.feedback_0 }}</td>
+                        <td>{{ item.comments }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tablet (2-Column) & Mobile (1-Column) View -->
+        <div class="cards-container">
+            {% for item in cosmetics %}
+            <div class="cosmetic-card">
+                <div class="field">
+                    <span class="field-label">Used For / Category</span>
+                    <span class="field-value">{{ item.category }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Product Name</span>
+                    <span class="field-value">{{ item.product_name }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Brand Name</span>
+                    <span class="field-value">{{ item.brand_name }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Feedback Rating</span>
+                    <span class="field-value">{{ item.feedback_0}}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Comments</span>
+                    <span class="field-value">{{ item.comments }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            No cosmetics details available.
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>

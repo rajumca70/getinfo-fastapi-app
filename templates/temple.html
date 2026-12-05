@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temples - Share Your Experience</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --secondary-hover: #475569;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --success-border: #86efac;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+        }
+
+        /* Header Section */
+        .header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .header h1 {
+            font-size: 1.75rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Header with Flexbox to align Title and Link */
+        .card-header {
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 10px 22px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .header-link {
+            background-color: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background-color 0.2s;
+        }
+
+        .header-link:hover {
+            background-color: rgba(255, 255, 255, 0.28);
+        }
+
+
+        /* Success Alert */
+        .success-msg {
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            border: 1px solid var(--success-border);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Form Grid Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"], input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 0.65rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        /* Action Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        /*  for validation  */
+        /* Red asterisk for required fields */
+        .required-star {
+            color: #dc2626;
+            font-weight: bold;
+            margin-left: 2px;
+        }
+
+        /* Highlight invalid required inputs only after interaction or submit attempt */
+        .form-group input:required:user-invalid {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .form-group input:required:user-invalid:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+        }
+
+        /* Highlight valid required inputs */
+        .form-group input:required:valid {
+            border-color: #16a34a;
+        }
+
+
+        /* Responsive Mobile View */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column-reverse;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        {% if success %}
+        <div class="success-msg">
+            Data Entered Successfully!
+        </div>
+        {% endif %}
+
+        <div class="header">
+            <h1>Share Your Temple Visiting Experience</h1>
+            <p>
+                Tell others about a special, famous, or historic temple you recently visited. Include details on how to
+                reach it, timings, do's and don'ts, and your personal tips.
+            </p>
+        </div>
+        <div class="card-header">
+            <h2>Temple Details</h2>
+            <a href="/temples" class="ajax-link header-link">View Temples →</a>
+        </div><br>
+
+        <form method="post" action="/storetemple">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="templename">Name of Temple <span class="required-star">*</span></label>
+                    <input type="text" name="templename" id="templename" placeholder="e.g., Brihadisvara Temple"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nameofgod">Name of Deity / God <span class="required-star">*</span></label>
+                    <input type="text" name="nameofgod" id="nameofgod" placeholder="e.g., Lord Shiva" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Latitude</label>
+                    <input type="text" name="latitude" id="latitude" placeholder="map latitude value">
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Longitude</label>
+                    <input type="text" name="longitude" id="longitude" placeholder="map longitude value">
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Location / Town <span class="required-star">*</span></label>
+                    <input type="text" name="location" id="location" placeholder="e.g., Thanjavur" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">District <span class="required-star">*</span></label>
+                    <input type="text" name="district" id="district" placeholder="e.g., Thanjavur" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State <span class="required-star">*</span></label>
+                    <input type="text" name="state" id="state" placeholder="e.g., Tamil Nadu" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="yearsold">Approximate Age (Years Old)</label>
+                    <input type="text" name="yearsold" id="yearsold" placeholder="e.g., 1000+ years">
+                </div>
+
+                <div class="form-group">
+                    <label for="timing">Temple Timings</label>
+                    <input type="text" name="timing" id="timing"
+                        placeholder="e.g., 6:00 AM - 12:30 PM, 4:00 PM - 8:30 PM">
+                </div>
+
+                <div class="form-group">
+                    <label for="templespecial">Speciality of the Temple</label>
+                    <input type="text" name="templespecial" id="templespecial"
+                        placeholder="e.g.,solving issues like health,marriage,(or)star temple">
+                </div>
+
+                <div class="form-group">
+                    <label for="specialday">Special Day</label>
+                    <input type="text" name="specialday" id="specialday"
+                        placeholder="e.g.Pradosham, Amavasya, or Pournami or other">
+                </div>
+
+                <div class="form-group">
+                    <label for="dresscode">Dress Code</label>
+                    <input type="text" name="dresscode" id="dresscode"
+                        placeholder="e.g.Traditional attire required; mobile phones/cameras not allowed inside">
+                </div>
+
+                <div class="form-group">
+                    <label for="railwaystation">Railway Station</label>
+                    <input type="text" name="railwaystation" id="railwaystation"
+                        placeholder="e.g. Thanjavur Junction – 2 km">
+                </div>
+
+                <div class="form-group">
+                    <label for="templecontact">Official Temple Contact / Website</label>
+                    <input type="tel" name="templecontact" id="templecontact" placeholder=" enter contact source">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="precaution">Do's and Don'ts</label>
+                    <textarea name="precaution" id="precaution"
+                        placeholder="e.g., buying pooja things in temple premises are good or bad , reaching time any specific helpfull things..."></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="comments">How to Reach & Additional Comments</label>
+                    <textarea name="comments" id="comments"
+                        placeholder="Share travel directions, best time to visit, or personal notes..."></textarea>
+                </div>
+            </div>
+
+            <div class="btn-group">
+                <!-- <a href="/" class="btn btn-secondary">Back</a> -->
+                <button type="reset" class="btn btn-secondary">Reset</button>
+                <button type="submit" class="btn btn-primary">Submit Experience</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

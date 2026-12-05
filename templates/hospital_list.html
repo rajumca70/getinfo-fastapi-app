@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Hospitals</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.5;
+            padding: 30px 15px;
+        }
+
+        /* Wide Container for Laptop & Desktop */
+        .table-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 20px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .btn-add {
+            background-color: #ffffff;
+            color: #16a34a;
+            padding: 9px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .btn-add:hover {
+            background-color: #f0fdf4;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: background-color 0.15s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Subtle pill styling for Category */
+        .badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #166534;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* =========================================
+           MEDIA QUERIES FOR RESPONSIVE VIEWS
+           ========================================= */
+
+        /* Tablet View (601px to 900px) */
+        @media (max-width: 900px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .card-header {
+                padding: 18px 24px;
+            }
+
+            th, td {
+                padding: 12px 14px;
+                font-size: 13.5px;
+            }
+        }
+
+        /* Mobile View (600px and below) - Stacked Card Layout */
+        @media (max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .card-header {
+                padding: 16px 20px;
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+
+            .btn-add {
+                display: block;
+                width: 100%;
+                text-align: center;
+            }
+
+            /* Hide standard table headers on mobile */
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            thead tr {
+                position: absolute;
+                top: -9999px;
+                left: -9999px;
+            }
+
+            tbody {
+                padding: 12px;
+                background-color: #f8fafc;
+            }
+
+            /* Style each row as an individual mobile card */
+            tbody tr {
+                background: #ffffff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                margin-bottom: 14px;
+                padding: 8px 14px;
+                box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            }
+
+            tbody tr:last-child {
+                margin-bottom: 0;
+            }
+
+            td {
+                border: none;
+                border-bottom: 1px solid #f1f5f9;
+                position: relative;
+                padding: 10px 0 10px 45%;
+                text-align: right;
+                font-size: 13.5px;
+                min-height: 38px;
+            }
+
+            td:last-child {
+                border-bottom: none;
+            }
+
+            /* Inject column header before each cell using data-label */
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                top: 10px;
+                width: 42%;
+                text-align: left;
+                font-weight: 600;
+                color: #475569;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="table-card">
+        <div class="card-header">
+            <h2>Saved Hospitals</h2>
+            <a href="/hospital" class="ajax-link btn-add">+ Add New Hospital</a>
+        </div>
+
+        <div class="table-responsive">
+            {% if hospitals %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Hospital Name</th>
+                        <th>Category</th>
+                        <th>Best Treatment For</th>
+                        <th>Location</th>
+                        <th>District</th>
+                        <th>State</th>
+                        <th>Contact No.</th>
+                        <th>EnteredBy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for hospital in hospitals %}
+                    <tr>
+                        <td data-label="#">{{ loop.index }}</td>
+                        <td data-label="Hospital Name"><strong>{{ hospital.hospitalname }}</strong></td>
+                        <td data-label="Category"><span class="badge">{{ hospital.hospitaltype }}</span></td>
+                        <td data-label="Best Treatment">{{ hospital.treatement or '-' }}</td>
+                        <td data-label="Location">{{ hospital.location }}</td>
+                        <td data-label="District">{{ hospital.district }}</td>
+                        <td data-label="State">{{ hospital.state }}</td>
+                        <td data-label="Contact No.">{{ hospital.contactno or '-' }}</td>
+                        <td data-label="EnteredBy"> {{ hospital.enteredby or '-'}}</td> 
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                No hospitals found. Click <strong>+ Add New Hospital</strong> to insert one.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
