@@ -14,7 +14,7 @@ class UserCreate(BaseSchema):
     email: str = Field(..., min_length=5, max_length=255, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
     contactno: str = Field(..., min_length=7, max_length=20)
     password: str = Field(..., min_length=6, max_length=128)
-    isactive: bool 
+    isactive: bool = True
 
 class UserResponse(BaseSchema):
     id: int
