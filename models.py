@@ -4,7 +4,7 @@ from database import Base
 
 class User(Base):
     __tablename__ = "users"
-    __table_args__ = {"mysql_auto_id_cache": 1}
+    __table_args__ = {"mysql_auto_id_cache": "1"}
 
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(100), unique=True, index=True, nullable=False)
@@ -16,7 +16,7 @@ class User(Base):
 
 class Hospital(Base):
     __tablename__ = "hospitals"
-    __table_args__ = {"mysql_auto_id_cache": 1}
+    __table_args__ = {"mysql_auto_id_cache": "1"}
 
     id = Column(Integer, primary_key=True, index=True)
     hospitalname = Column(String(150), index=True, nullable=False)
@@ -36,7 +36,7 @@ class Hospital(Base):
 
 class Cosmetics(Base):
     __tablename__ = "cosmetics"
-    __table_args__ = {"mysql_auto_id_cache": 1}
+    __table_args__ = {"mysql_auto_id_cache": "1"}
 
     id = Column(Integer, primary_key=True, index=True)
     category = Column(String(60), index=True, nullable=False)
@@ -52,7 +52,7 @@ class Cosmetics(Base):
 
 class Temple(Base):
     __tablename__ = "temples"
-    __table_args__ = {"mysql_auto_id_cache": 1}
+    __table_args__ = {"mysql_auto_id_cache": "1"}
 
     id = Column(Integer, primary_key=True, index=True)
     templename = Column(String(150), index=True, nullable=True)
@@ -79,7 +79,7 @@ class Temple(Base):
 
 class TempleBooking(Base):
     __tablename__ = "temple_bookings"
-    __table_args__ = {"mysql_auto_id_cache": 1}
+    __table_args__ = {"mysql_auto_id_cache": "1"}
 
     id = Column(Integer, primary_key=True, index=True)
     temple_id = Column(Integer, ForeignKey("temples.id", ondelete="CASCADE"), index=True, nullable=False)
