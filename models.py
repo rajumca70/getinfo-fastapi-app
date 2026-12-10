@@ -1,9 +1,10 @@
-from sqlalchemy import Column, Integer, String,DateTime,Text, ForeignKey
+from sqlalchemy import Column, Integer, String, DateTime, Text, ForeignKey
 from sqlalchemy.sql import func
 from database import Base
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = {"mysql_auto_id_cache": 1}
 
     id = Column(Integer, primary_key=True, index=True)
     username = Column(String(100), unique=True, index=True, nullable=False)
@@ -12,9 +13,10 @@ class User(Base):
     hashed_password = Column(String(255), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-# Hospital
+
 class Hospital(Base):
     __tablename__ = "hospitals"
+    __table_args__ = {"mysql_auto_id_cache": 1}
 
     id = Column(Integer, primary_key=True, index=True)
     hospitalname = Column(String(150), index=True, nullable=False)
@@ -22,22 +24,19 @@ class Hospital(Base):
     district = Column(String(60), index=True, nullable=False)
     state = Column(String(60), nullable=False)
     hospitaltype = Column(String(60), nullable=False)
-    
-     # Changed to Text/String(2000) to match Pydantic schema
     treatment = Column(Text, nullable=True)
     importantnote = Column(Text, nullable=True)
     comments = Column(Text, nullable=True)
     contactno = Column(String(40), nullable=True)
-
-    # Audit fields (handled automatically by the backend/DB)
     enteredby = Column(String(100), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     editedby = Column(String(100), nullable=True)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now(), nullable=True)
 
-# Cosmetics
+
 class Cosmetics(Base):
     __tablename__ = "cosmetics"
+    __table_args__ = {"mysql_auto_id_cache": 1}
 
     id = Column(Integer, primary_key=True, index=True)
     category = Column(String(60), index=True, nullable=False)
@@ -45,17 +44,15 @@ class Cosmetics(Base):
     brand_name = Column(String(80), nullable=False)
     feedback_0 = Column(String(50), nullable=False)
     comments = Column(String(2000), nullable=True)
-
-    # Audit fields (handled automatically by the backend/DB)
     enteredby = Column(String(100), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     editedby = Column(String(100), nullable=True)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now(), nullable=True)
 
 
-# Temple
 class Temple(Base):
     __tablename__ = "temples"
+    __table_args__ = {"mysql_auto_id_cache": 1}
 
     id = Column(Integer, primary_key=True, index=True)
     templename = Column(String(150), index=True, nullable=True)
@@ -74,17 +71,15 @@ class Temple(Base):
     templecontact = Column(String(40), nullable=True)
     precaution = Column(String(300), nullable=True)
     comments = Column(String(300), nullable=True)
-
-    # Audit fields (handled automatically by the backend/DB)
     enteredby = Column(String(100), nullable=False)
     created_at = Column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     editedby = Column(String(100), nullable=True)
     updated_at = Column(DateTime(timezone=True), onupdate=func.now(), nullable=True)
 
 
-# Temple Booking
 class TempleBooking(Base):
     __tablename__ = "temple_bookings"
+    __table_args__ = {"mysql_auto_id_cache": 1}
 
     id = Column(Integer, primary_key=True, index=True)
     temple_id = Column(Integer, ForeignKey("temples.id", ondelete="CASCADE"), index=True, nullable=False)
