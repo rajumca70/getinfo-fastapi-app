@@ -626,8 +626,8 @@
                 <tbody>
                     {% for temple in temples %}
                     <tr class="data-row-1">
-                        <!-- <td><strong>{{ loop.index }}</strong></td> -->
-                        <td><strong>{{ temple.id }}</strong></td>
+                        <td><strong>{{ loop.index }}</strong></td>
+                        <!-- <td><strong>{{ temple.id }}</strong></td>  becuse auto_increment not coming sequentially -->
                         <td>
                             <button type="button" class="btn-add"
                                 onclick="openBookingModal('{{ temple.id }}', '{{ temple.templename }}')">
